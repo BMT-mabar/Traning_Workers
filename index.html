@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדריך פשוט לאיכות</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Warm Stone & Emerald -->
+    <!-- Application Structure Plan: A task-oriented SPA using a 4-item top navigation (Home, How-To, Problems, Rules). This structure replaces the linear document, allowing users to quickly find information based on their immediate task (e.g., "What's the policy?" -> Home, "How do I fix a form?" -> How-To, "I found a bad part!" -> Problems). Content is dynamically shown/hidden with JS. This is more usable for a reference guide. -->
+    <!-- Visualization & Content Choices: Report Info -> Quality Policy / Goal -> Inform / Viz -> 4-card grid w/ Unicode icons / Interaction -> None / Justification -> Breaks up text. (HTML/CSS). Report Info -> Record Keeping (DHR) / Goal -> Inform (Procedure) / Viz -> "Do/Don't" 2-column card / Interaction -> None / Justification -> Clarifies complex rules. (HTML/CSS). Report Info -> Product Status / Goal -> Inform / Viz -> List with colored "tags" / Interaction -> None / Justification -> Visually mimics real-world labels. (HTML/CSS). Report Info -> NCR Process / Goal -> Organize (Process) / Viz -> 3-step horizontal/vertical flow diagram / Interaction -> None / Justification -> Visualizes the process flow clearly. (HTML/CSS/Flexbox). NO Chart.js used as content is procedural, not quantitative. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .nav-button {
+            transition: all 0.3s ease;
+        }
+        .nav-button.active {
+            background-color: #059669; 
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .nav-button:not(.active):hover {
+            background-color: #f0fdf4;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans leading-relaxed">
+
+    <div class="max-w-6xl mx-auto p-4 sm:p-8">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-emerald-700 mb-2">👨‍🔧 מדריך פשוט לאיכות</h1>
+            <p class="text-lg text-stone-600">המדריך האינטראקטיבי שלך לאחריות בנושאי איכות, בטיחות וציות.</p>
+        </header>
+
+        <nav class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-8">
+            <button data-tab="home" class="nav-button active w-full sm:w-auto text-lg font-semibold py-3 px-6 rounded-lg bg-white shadow-sm border border-stone-200 text-emerald-700">
+                בית ומדיניות
+            </button>
+            <button data-tab="how" class="nav-button w-full sm:w-auto text-lg font-semibold py-3 px-6 rounded-lg bg-white shadow-sm border border-stone-200 text-emerald-700">
+                ביצוע העבודה
+            </button>
+            <button data-tab="problem" class="nav-button w-full sm:w-auto text-lg font-semibold py-3 px-6 rounded-lg bg-white shadow-sm border border-stone-200 text-emerald-700">
+                טיפול בבעיות
+            </button>
+            <button data-tab="rules" class="nav-button w-full sm:w-auto text-lg font-semibold py-3 px-6 rounded-lg bg-white shadow-sm border border-stone-200 text-emerald-700">
+                כללים והדרכה
+            </button>
+        </nav>
+
+        <main>
+            
+            <section id="home" class="tab-content active">
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                    <p class="text-lg text-stone-700 mb-8 text-center">
+                        סעיף זה מכסה את הבסיס לתרבות האיכות שלנו. הוא כולל את ההבטחה שלנו ללקוחותינו (מדיניות האיכות) ואת האחריויות החשובות ביותר שלך ברמה הגבוהה כחבר בצוות שלנו.
+                    </p>
+                    
+                    <h2 class="text-3xl font-bold text-emerald-700 mb-6 text-center">כלל הזהב שלנו: מדיניות האיכות</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                        <div class="bg-emerald-50 p-6 rounded-lg text-center shadow-sm border border-emerald-200">
+                            <span class="text-4xl mb-3 block">✅</span>
+                            <h3 class="text-xl font-semibold text-emerald-800">מוצרים בטוחים ואמינים</h3>
+                            <p class="text-stone-700">אנו מייצרים מוצרים בטוחים ואמינים.</p>
+                        </div>
+                        <div class="bg-emerald-50 p-6 rounded-lg text-center shadow-sm border border-emerald-200">
+                            <span class="text-4xl mb-3 block">🎯</span>
+                            <h3 class="text-xl font-semibold text-emerald-800">התמקדות בלקוח</h3>
+                            <p class="text-stone-700">אנו מתמקדים בלקוחותינו.</p>
+                        </div>
+                        <div class="bg-emerald-50 p-6 rounded-lg text-center shadow-sm border border-emerald-200">
+                            <span class="text-4xl mb-3 block">📈</span>
+                            <h3 class="text-xl font-semibold text-emerald-800">שיפור מתמיד</h3>
+                            <p class="text-stone-700">אנו שואפים תמיד להשתפר.</p>
+                        </div>
+                        <div class="bg-emerald-50 p-6 rounded-lg text-center shadow-sm border border-emerald-200">
+                            <span class="text-4xl mb-3 block">🤝</span>
+                            <h3 class="text-xl font-semibold text-emerald-800">עבודת צוות</h3>
+                            <p class="text-stone-700">אנו עובדים יחד כצוות.</p>
+                        </div>
+                    </div>
+
+                    <h2 class="text-3xl font-bold text-emerald-700 mb-6 text-center">אחריויות הליבה שלך</h2>
+                    <ul class="space-y-4 max-w-2xl mx-auto">
+                        <li class="flex items-start text-lg">
+                            <span class="text-emerald-600 ml-3 text-2xl">►</span>
+                            <span class="text-stone-700">אתה אחראי ל<strong class="font-semibold">איכות העבודה שלך.</strong></span>
+                        </li>
+                        <li class="flex items-start text-lg">
+                            <span class="text-emerald-600 ml-3 text-2xl">►</span>
+                            <span class="text-stone-700">עליך ל<strong class="font-semibold">פעול לפי כל הנהלים (SOPs)</strong> והוראות העבודה (WIs) הרלוונטיים.</span>
+                        </li>
+                        <li class="flex items-start text-lg">
+                            <span class="text-emerald-600 ml-3 text-2xl">►</span>
+                            <span class="text-stone-700">עליך ל<strong class="font-semibold">דווח למנהל שלך</strong> על כל בעיה במוצר או בתהליך.</span>
+                        </li>
+                        <li class="flex items-start text-lg">
+                            <span class="text-emerald-600 ml-3 text-2xl">►</span>
+                            <span class="text-stone-700">עליך ל<strong class="font-semibold">השתתף בכל ההדרכות הנדרשות</strong> ולהיות מודע כיצד עבודתך משפיעה על איכות המוצר.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="how" class="tab-content">
+                 <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                    <p class="text-lg text-stone-700 mb-8 text-center">
+                        סעיף זה מפרט את הדרך הנכונה לביצוע משימות יומיות קריטיות. ביצוע נהלים אלה כהלכה חיוני לאיכות, החל משימוש במסמכים הנכונים ועד לזיהוי נכון של מוצרים.
+                    </p>
+                    <div class="space-y-8">
+
+                        <div class="border border-stone-200 rounded-lg shadow-md overflow-hidden">
+                            <h2 class="text-2xl font-bold text-emerald-800 bg-emerald-100 p-5">1. שימוש במסמכים (SOPs ו-WIs)</h2>
+                            <ul class="p-6 space-y-3">
+                                <li class="flex items-start text-lg">
+                                    <span class="text-green-600 ml-3 text-2xl">✔️</span>
+                                    <span>השתמש אך ורק ב<strong class="font-semibold">גרסאות רשמיות ומאושרות</strong> של מסמכים.</span>
+                                </li>
+                                <li class="flex items-start text-lg">
+                                    <span class="text-red-600 ml-3 text-2xl">❌</span>
+                                    <span><strong class="font-semibold">לעולם אל תשתמש בגרסת "טיוטה"</strong> לכל עבודת ייצור.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="border border-stone-200 rounded-lg shadow-md overflow-hidden">
+                            <h2 class="text-2xl font-bold text-emerald-800 bg-emerald-100 p-5">2. מילוי רשומות (DHR / כרטיס ניתוב)</h2>
+                            <div class="p-6">
+                                <p class="text-lg text-stone-700 mb-6">זהו אחד החלקים הקריטיים ביותר בעבודתך. רשומות אלו הן ה<strong class="font-semibold">ראיה</strong> לכך שבנינו את המוצר כהלכה.</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    
+                                    <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                                        <h3 class="text-xl font-semibold text-green-800 mb-3">עשה:</h3>
+                                        <ul class="space-y-3">
+                                            <li class="flex items-start">
+                                                <span class="ml-2 mt-1">✔️</span>
+                                                <span>תעד נתונים <strong class="font-semibold">בזמן התרחשותם</strong> ("באופן עכשווי").</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <span class="ml-2 mt-1">✔️</span>
+                                                <span>השתמש ב<strong class="font-semibold">עט כחול</strong> לכל הרישומים בכתב יד.</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <span class="ml-2 mt-1">✔️</span>
+                                                <span>מלא את <strong class="font-semibold">כל השדות</strong> בטופס. אל תשאיר שדות ריקים.</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                                        <h3 class="text-xl font-semibold text-red-800 mb-3">אל תעשה:</h3>
+                                        <ul class="space-y-3">
+                                            <li class="flex items-start">
+                                                <span class="ml-2 mt-1">❌</span>
+                                                <span><strong class="font-semibold">אל תמלא</strong> זאת מאוחר יותר מהזיכרון.</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <span class="ml-2 mt-1">❌</span>
+                                                <span>אל תשתמש ב<strong class="font-semibold">טיפקס, אל תקשקש או תמחק</strong>.</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <span class="ml-2 mt-1">❌</span>
+                                                <span>אל תשאיר <strong class="font-semibold">שדות ריקים.</strong></span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="mt-6 bg-stone-100 p-5 rounded-lg border border-stone-300">
+                                    <h3 class="text-xl font-bold text-emerald-800 mb-3">כיצד לתקן טעות:</h3>
+                                    <ol class="list-decimal list-inside space-y-2 text-lg">
+                                        <li>מתח <strong class="font-semibold">קו יחיד</strong> על השגיאה (היא עדיין חייבת להיות קריאה).</li>
+                                        <li>כתוב את ה<strong class="font-semibold">נתונים הנכונים</strong> בקרבת מקום.</li>
+                                        <li>הוסף את <strong class="font-semibold">חתימתך (או ראשי תיבות) ואת התאריך.</strong></li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-stone-200 rounded-lg shadow-md overflow-hidden">
+                            <h2 class="text-2xl font-bold text-emerald-800 bg-emerald-100 p-5">3. זיהוי מוצר ועקיבות</h2>
+                            <div class="p-6">
+                                <p class="text-lg text-stone-700 mb-6">יש לזהות בבירור את כל הפריטים. עליך לבדוק ולכבד את הסטטוס של כל הפריטים. הדבר נעשה באמצעות תוויות או על ידי אחסונם באזורים ייעודיים:</p>
+                                <ul class="space-y-4">
+                                    <li>
+                                        <span class="inline-block text-base font-semibold py-1 px-3 rounded-full bg-yellow-200 text-yellow-800 ml-2">"התקבל" / "הסגר"</span>
+                                        <span class="text-stone-700">← <strong class="font-semibold text-yellow-900">אין להשתמש.</strong> ממתין לבדיקה.</span>
+                                    </li>
+                                    <li>
+                                        <span class="inline-block text-base font-semibold py-1 px-3 rounded-full bg-green-200 text-green-800 ml-2">"פריטים מאושרים"</span>
+                                        <span class="text-stone-700">← <strong class="font-semibold text-green-900">מוכן לשימוש.</strong></span>
+                                    </li>
+                                    <li>
+                                        <span class="inline-block text-base font-semibold py-1 px-3 rounded-full bg-red-200 text-red-800 ml-2">"נדחה" / "פריטי NCR"</span>
+                                        <span class="text-stone-700">← <strong class="font-semibold text-red-900">אין להשתמש.</strong> חייב להיות ב"אזור MRB".</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                 </div>
+            </section>
+            
+            <section id="problem" class="tab-content">
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                    <p class="text-lg text-stone-700 mb-12 text-center">
+                        אם אתה מוצא חומר, חלק או מוצר כלשהו שאינו עומד בדרישות (למשל, הוא שבור, נראה לא תקין, נכשל בבדיקה או ללא תווית), עליך לפעול לפי נוהל 3 השלבים הבא.
+                    </p>
+                    <h2 class="text-3xl font-bold text-emerald-700 mb-10 text-center">מה לעשות אם מצאת בעיה (אי-התאמה)</h2>
+                    
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-8 md:space-y-0 md:space-x-4">
+                        
+                        <div class="flex-1 text-center flex flex-col items-center">
+                            <div class="bg-emerald-600 text-white w-20 h-20 rounded-full flex items-center justify-center text-4xl font-bold mb-4">1</div>
+                            <h3 class="text-2xl font-semibold text-emerald-700 mb-2">זיהוי</h3>
+                            <span class="text-6xl mb-3">🏷️</span>
+                            <p class="text-lg text-stone-700 px-4">סמן בבירור את הפריט כ"לא תואם" או "בהמתנה".</p>
+                        </div>
+
+                        <div class="text-emerald-400 text-4xl self-center transform rotate-90 md:rotate-0">⬅️</div>
+
+                        <div class="flex-1 text-center flex flex-col items-center">
+                            <div class="bg-emerald-600 text-white w-20 h-20 rounded-full flex items-center justify-center text-4xl font-bold mb-4">2</div>
+                            <h3 class="text-2xl font-semibold text-emerald-700 mb-2">הפרדה</h3>
+                            <span class="text-6xl mb-3">⬅️</span>
+                            <p class="text-lg text-stone-700 px-4">העבר פיזית את הפריט ל"אזור ההסגר" הייעודי ("אזור MRB") כדי למנוע שימוש מקרי.</p>
+                        </div>
+                        
+                        <div class="text-emerald-400 text-4xl self-center transform rotate-90 md:rotate-0">⬅️</div>
+
+                        <div class="flex-1 text-center flex flex-col items-center">
+                            <div class="bg-emerald-600 text-white w-20 h-20 rounded-full flex items-center justify-center text-4xl font-bold mb-4">3</div>
+                            <h3 class="text-2xl font-semibold text-emerald-700 mb-2">דיווח</h3>
+                            <span class="text-6xl mb-3">🗣️</span>
+                            <p class="text-lg text-stone-700 px-4">דווח על הבעיה למנהל שלך ומלא טופס NCR (F-83-1).</p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section id="rules" class="tab-content">
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                    <p class="text-lg text-stone-700 mb-8 text-center">
+                        סעיף אחרון זה מכסה את הכללים החיוניים לסביבת העבודה שלך ולהכשרתך. דרישות אלו מבטיחות שמקום העבודה שלנו בטוח, נקי ושכל אחד מוסמך לתפקידו.
+                    </p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                        <div class="border border-stone-200 rounded-lg shadow-md overflow-hidden">
+                            <h2 class="text-2xl font-bold text-emerald-800 bg-emerald-100 p-5">סביבת העבודה שלך</h2>
+                            <ul class="p-6 space-y-4">
+                                <li class="flex items-start text-lg">
+                                    <span class="text-2xl ml-3">🧹</span>
+                                    <span>עליך לשמור על סביבת העבודה שלך <strong class="font-semibold">נקייה ומאורגנת</strong> כדי למנוע בלבול, נזק או זיהום.</span>
+                                </li>
+                                <li class="flex items-start text-lg">
+                                    <span class="text-2xl ml-3">🚫</span>
+                                    <span><strong class="font-semibold">אכילה ושתייה אסורים</strong> בכל אזורי הייצור, הבדיקה, התיוג והאריזה.</span>
+                                </li>
+                                <li class="flex items-start text-lg">
+                                    <span class="text-2xl ml-3">🧪</span>
+                                    <span>עליך ל<strong class="font-semibold">פעול לפי כל כללי הבטיחות,</strong> כולל אלה לטיפול בכימיקלים (SOP-64-2) אם אתה עובד במעבדה.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border border-stone-200 rounded-lg shadow-md overflow-hidden">
+                            <h2 class="text-2xl font-bold text-emerald-800 bg-emerald-100 p-5">ההדרכה שלך</h2>
+                             <ul class="p-6 space-y-4">
+                                <li class="flex items-start text-lg">
+                                    <span class="text-2xl ml-3">🎓</span>
+                                    <span><strong class="font-semibold">אינך רשאי לבצע את עבודתך באופן עצמאי</strong> עד שעברת הכשרה מלאה והוסמכת.</span>
+                                </li>
+                                <li class="flex items-start text-lg">
+                                    <span class="text-2xl ml-3">📝</span>
+                                    <span>כל ההכשרה שלך מתועדת ב<strong class="font-semibold">טופס רישום הדרכה (F-62-3).</strong></span>
+                                </li>
+                                <li class="flex items-start text-lg">
+                                    <span class="text-2xl ml-3">🧑‍🏫</span>
+                                    <span>המנהל שלך או אבטחת איכות <strong class="font-semibold">יבחנו אותך או יצפו בעבודתך</strong> כדי לוודא שההכשרה שלך הייתה יעילה.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.nav-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            function showTab(tabId) {
+                tabContents.forEach(content => {
+                    if (content.id === tabId) {
+                        content.classList.add('active');
+                    } else {
+                        content.classList.remove('active');
+                    }
+                });
+
+                navButtons.forEach(button => {
+                    if (button.dataset.tab === tabId) {
+                        button.classList.add('active');
+                    } else {
+                        button.classList.remove('active');
+                    }
+                });
+            }
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    showTab(button.dataset.tab);
+                });
+            });
+
+            showTab('home');
+        });
+    </script>
+
+</body>
+</html>
+
